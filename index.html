@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarah, You Are My Favorite Song</title>
+    <style>
+      :root {
+        --pink-1: #ffd6f0;
+        --pink-2: #ff8cd2;
+        --pink-3: #ff4fb3;
+        --pink-4: #ff2a99;
+        --purple: #7a2cff;
+        --white: #fff6fc;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--white);
+        overflow: hidden;
+        background: radial-gradient(circle at 20% 20%, #fface1 0%, transparent 35%),
+          radial-gradient(circle at 80% 20%, #f58bff 0%, transparent 30%),
+          radial-gradient(circle at 50% 70%, #ffa3d9 0%, transparent 40%),
+          linear-gradient(140deg, #ff63c3, #c63dff 60%, #ff3a9e);
+      }
+
+      .glow {
+        text-shadow: 0 0 12px rgba(255, 224, 245, 0.8), 0 0 24px rgba(255, 111, 193, 0.9);
+      }
+
+      main {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+      }
+
+      .card {
+        width: min(760px, 95vw);
+        backdrop-filter: blur(6px);
+        background: rgba(255, 204, 236, 0.16);
+        border: 2px solid rgba(255, 242, 251, 0.36);
+        border-radius: 24px;
+        box-shadow: 0 24px 70px rgba(79, 10, 60, 0.35), inset 0 0 30px rgba(255, 184, 232, 0.22);
+        padding: 2rem;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 7vw, 4rem);
+      }
+
+      .subtitle {
+        margin: 0.9rem auto 1.5rem;
+        font-size: clamp(1rem, 2.9vw, 1.5rem);
+        max-width: 28ch;
+        line-height: 1.4;
+      }
+
+      .pulse {
+        display: inline-flex;
+        gap: 0.4rem;
+        align-items: center;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 1.3rem;
+      }
+
+      .pulse-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 18px #fff;
+        animation: beat 1s infinite;
+      }
+
+      .pulse-dot:nth-child(2) { animation-delay: 0.2s; }
+      .pulse-dot:nth-child(3) { animation-delay: 0.4s; }
+
+      @keyframes beat {
+        0%, 100% { transform: scale(0.8); opacity: 0.7; }
+        50% { transform: scale(1.4); opacity: 1; }
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 0.9rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.2rem;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(120deg, var(--pink-4), var(--purple));
+        color: white;
+        padding: 0.85rem 1.4rem;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        box-shadow: 0 8px 20px rgba(106, 17, 203, 0.45);
+      }
+
+      button:hover {
+        transform: translateY(-2px) scale(1.03);
+      }
+
+      button:active {
+        transform: translateY(1px) scale(0.98);
+      }
+
+      .equalizer {
+        height: 84px;
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        gap: 7px;
+        margin: 1.2rem auto;
+        max-width: 420px;
+      }
+
+      .bar {
+        width: 14px;
+        height: 25%;
+        border-radius: 20px 20px 0 0;
+        background: linear-gradient(to top, #fff5fd, #ffc3e8 40%, #ff45a7);
+        box-shadow: 0 0 12px rgba(255, 216, 242, 0.8);
+        transform-origin: bottom;
+      }
+
+      .message {
+        margin: 1rem auto 0;
+        font-size: clamp(1.1rem, 2.9vw, 1.45rem);
+        max-width: 35ch;
+      }
+
+      .ticker {
+        margin-top: 1.2rem;
+        display: block;
+        font-weight: 700;
+        opacity: 0.95;
+      }
+
+      .heart {
+        position: fixed;
+        font-size: 1.2rem;
+        z-index: 1;
+        user-select: none;
+        pointer-events: none;
+        animation: floatUp linear forwards;
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
+      }
+
+      @keyframes floatUp {
+        from { transform: translateY(0) scale(0.8); opacity: 0; }
+        10% { opacity: 1; }
+        to { transform: translateY(-105vh) scale(1.4); opacity: 0; }
+      }
+
+      .dj {
+        display: inline-block;
+        margin-left: 0.45rem;
+        animation: bounce 1s infinite ease-in-out;
+      }
+
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1 class="glow">Sarah, My Forever Favorite Beat 💖</h1>
+        <p class="subtitle">
+          Every day with you feels like the sweetest drop in the universe — bright, electric, and full of love.
+        </p>
+
+        <div class="pulse" aria-label="love pulse">
+          <span class="pulse-dot"></span><span class="pulse-dot"></span><span class="pulse-dot"></span>
+          Love levels: MAXED OUT
+          <span class="dj">🎧</span>
+        </div>
+
+        <div class="controls">
+          <button id="dropBtn">Drop the Love Beat</button>
+          <button id="heartBtn">Launch Heart Confetti</button>
+        </div>
+
+        <div class="equalizer" id="equalizer" aria-hidden="true"></div>
+
+        <p class="message glow" id="message">
+          Sarah, you make my world blush pink and dance with joy. I adore you more than words, songs, and stars can say.
+        </p>
+
+        <span class="ticker" id="ticker">Now playing: “Adore You Forever (Pink Remix)”</span>
+      </section>
+    </main>
+
+    <script>
+      const equalizer = document.getElementById("equalizer");
+      const message = document.getElementById("message");
+      const ticker = document.getElementById("ticker");
+      const lines = [
+        "You are my favorite hello, Sarah, and my hardest goodbye.",
+        "With you, every heartbeat becomes a dancefloor anthem.",
+        "Your smile is brighter than lasers in a midnight festival sky.",
+        "I choose you — louder, prouder, and pinker every day.",
+        "Forever your biggest fan, your dance partner, and your person."
+      ];
+
+      for (let i = 0; i < 18; i++) {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        equalizer.appendChild(bar);
+      }
+      const bars = [...document.querySelectorAll(".bar")];
+
+      function animateBars() {
+        bars.forEach((bar) => {
+          const h = 15 + Math.random() * 85;
+          bar.style.height = `${h}%`;
+        });
+      }
+
+      setInterval(animateBars, 260);
+      animateBars();
+
+      function makeHeart(x = Math.random() * window.innerWidth) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = ["💖", "💗", "💘", "💞", "💕"][Math.floor(Math.random() * 5)];
+        heart.style.left = `${x}px`;
+        heart.style.bottom = "-20px";
+        heart.style.animationDuration = `${2.8 + Math.random() * 2}s`;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5200);
+      }
+
+      setInterval(() => makeHeart(), 330);
+
+      document.getElementById("heartBtn").addEventListener("click", () => {
+        for (let i = 0; i < 36; i++) {
+          setTimeout(() => makeHeart(Math.random() * window.innerWidth), i * 28);
+        }
+      });
+
+      document.getElementById("dropBtn").addEventListener("click", () => {
+        const line = lines[Math.floor(Math.random() * lines.length)];
+        message.textContent = `Sarah, ${line}`;
+        ticker.textContent = `Now playing: “${["Neon Kisses", "Rose Gold Rhythm", "Electric Devotion", "Pink Horizon", "Heartbeat Bassline"][Math.floor(Math.random() * 5)]} (Sarah VIP Mix)”`;
+        document.body.animate(
+          [
+            { filter: "saturate(1)" },
+            { filter: "saturate(1.8) hue-rotate(6deg)" },
+            { filter: "saturate(1)" }
+          ],
+          { duration: 650, easing: "ease-out" }
+        );
+      });
+    </script>
+  </body>
+</html>
